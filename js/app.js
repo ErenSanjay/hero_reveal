@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nameKn: 'ಬೇಲೂರು ಚೆನ್ನಕೇಶವ',
       nameEn: 'Belur Chennakeshava',
       subKn: 'ಹೊಯ್ಸಳ ಶಿಲ್ಪಕಲೆಯ ಬೆರಗು',
-      image: 'images/belur.svg'
+      image: 'images/beluru_chennakeshava.jpg'
     },
     {
       id: 'halebeedu',
