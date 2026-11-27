@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 650" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19130E"/>
+      <stop offset="50%" stop-color="#362315"/>
+      <stop offset="100%" stop-color="#58341A"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <radialGradient id="avatarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9800" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FF9800" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="500" height="650" rx="20" fill="url(#bgGrad5)"/>
+  <rect x="14" y="14" width="472" height="622" rx="14" fill="none" stroke="url(#goldRibbon)" stroke-width="3" opacity="0.9"/>
+  <rect x="22" y="22" width="456" height="606" rx="10" fill="none" stroke="#FFD700" stroke-width="1" stroke-dasharray="8,5" opacity="0.5"/>
+
+  <!-- Flag Accent -->
+  <rect x="24" y="24" width="452" height="7" fill="#FFD200"/>
+  <rect x="24" y="31" width="452" height="7" fill="#D32F2F"/>
+
+  <!-- Badge -->
+  <g transform="translate(250, 70)">
+    <rect x="-85" y="-16" width="170" height="32" rx="16" fill="#00000088" stroke="url(#goldRibbon)" stroke-width="1.5"/>
+    <text x="0" y="5" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="bold" fill="#FFE082" text-anchor="middle" letter-spacing="2">
+      CARD 05 • HERO
+    </text>
+  </g>
+
+  <!-- Avatar Placeholder -->
+  <circle cx="250" cy="215" r="110" fill="url(#avatarGlow)"/>
+  <circle cx="250" cy="215" r="90" fill="#0F0B08" stroke="url(#goldRibbon)" stroke-width="4"/>
+  <circle cx="250" cy="215" r="80" fill="#24180E" stroke="#FFE082" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="250" y="240" font-size="68" text-anchor="middle">🔥</text>
+
+  <!-- Titles -->
+  <text x="250" y="375" font-family="'Noto Sans Kannada', 'Segoe UI', sans-serif" font-size="22" font-weight="bold" fill="#FFD700" text-anchor="middle">
+    ಅಭಿನಯ ಚಕ್ರವರ್ತಿ
+  </text>
+  <text x="250" y="430" font-family="'Noto Sans Kannada', 'Segoe UI', sans-serif" font-size="32" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+    ಕಿಚ್ಚ ಸುದೀಪ್
+  </text>
+  <text x="250" y="475" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="bold" fill="#FFE082" text-anchor="middle">
+    Kichcha Sudeep
+  </text>
+  <text x="250" y="515" font-family="'Segoe UI', Roboto, sans-serif" font-size="15" fill="#FFE0B2" text-anchor="middle" font-style="italic">
+    Abhinaya Chakravarthy • Baadshah
+  </text>
+
+  <!-- Replacement Hint -->
+  <rect x="70" y="565" width="360" height="36" rx="18" fill="#FFFFFF14" stroke="#FFD70055" stroke-width="1"/>
+  <text x="250" y="588" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" fill="#FFE082" text-anchor="middle">
+    📷 ಭಾವಚಿತ್ರ ಶೀಘ್ರದಲ್ಲೇ / Photo Placeholder
+  </text>
+</svg>

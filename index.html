@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ಕನ್ನಡ ಅಂತಾಕ್ಷರಿ ಸಂಭ್ರಮ | Kannada Antyakshari Celebration</title>
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='50' fill='%23FFD200'/><rect y='50' width='100' height='50' fill='%23D32F2F'/></svg>">
+</head>
+<body>
+  <!-- Karnataka Flag Banner -->
+  <div class="flag-banner" aria-hidden="true"></div>
+
+  <!-- Background Decorative Pattern -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas for Celebratory Card Reveals -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-badge">
+        <span class="flag-dot" aria-hidden="true"></span>
+        <span>ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ವಿಶೇಷ • Rajyotsava Special</span>
+      </div>
+      <h1 class="main-title">ಕನ್ನಡ ಅಂತಾಕ್ಷರಿ ಸಂಭ್ರಮ</h1>
+      <div class="sub-title">
+        <span>Kannada Antyakshari Celebration</span>
+        <span class="divider">✦</span>
+        <span>ನಾಯಕನನ್ನು ಆರಿಸಿ!</span>
+      </div>
+      <p class="instructions">
+        ಕರ್ನಾಟಕದ ಪ್ರಸಿದ್ಧ ತಾಣಗಳ ಕಾರ್ಡ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ, ಅದರ ಹಿಂದೆ ಅಡಗಿರುವ ನಿಮ್ಮ ನೆಚ್ಚಿನ ಕನ್ನಡ ಚಲನಚಿತ್ರ ನಾಯಕನನ್ನು ಬಹಿರಂಗಪಡಿಸಿ!
+      </p>
+    </header>
+
+    <!-- Interactive Control Toolbar -->
+    <section class="toolbar" aria-label="Controls">
+      <div class="counter-badge">
+        <span>ಬಹಿರಂಗಗೊಂಡ ಕಾರ್ಡ್‌ಗಳು:</span>
+        <span class="count-number" id="revealedCount">0 / 8</span>
+      </div>
+
+      <div class="toolbar-buttons">
+        <button id="btnSound" class="btn-control" type="button" aria-label="ಧ್ವನಿ ಬದಲಾಯಿಸಿ">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">ಧ್ವನಿ: ಚಾಲ್ತಿ (On)</span>
+        </button>
+        <button id="btnReset" class="btn-control btn-reset" type="button" aria-label="ಎಲ್ಲಾ ಕಾರ್ಡ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ ಮತ್ತು ಷಫಲ್ ಮಾಡಿ">
+          <span>🔀</span>
+          <span>ಷಫಲ್ & ಮರುಹೊಂದಿಸಿ (Shuffle & Reset)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- The 8 Cards Responsive Grid -->
+    <main>
+      <div class="cards-grid" id="cardsGrid" aria-label="ಕರ್ನಾಟಕ ಪ್ರವಾಸಿ ತಾಣಗಳು ಮತ್ತು ಕನ್ನಡ ನಾಯಕರ ಕಾರ್ಡ್‌ಗಳು">
+        <!-- Rendered via js/app.js -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p class="footer-flag">💛 ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ, ಸಿರಿಗನ್ನಡಂ ಬಾಳ್ಗೆ! ❤️</p>
+      <p class="footer-quote">ಕನ್ನಡ ನಾಡು • ನುಡಿ • ಸಂಸ್ಕೃತಿಯ ಹಬ್ಬ</p>
+    </footer>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
