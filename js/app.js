@@ -1,142 +1,162 @@
 /**
  * Kannada Antyakshari Celebration - Kannada Rajyotsava Theme
- * True Random Shuffling: Independent Random Pairing of Destinations & Heroes
+ * Fixed Destination & Hero Pairings (Shuffle turned off)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // The 8 Iconic Karnataka Destinations
-  const destinations = [
+  // 8 Permanently Fixed Cards (Destination + Hero)
+  const fixedCards = [
     {
-      id: 'mysore_palace',
-      nameKn: 'ಮೈಸೂರು ಅರಮನೆ',
-      nameEn: 'Mysuru Palace',
-      subKn: 'ಐತಿಹಾಸಿಕ ಅರಮನೆ ನಗರಿ',
-      image: 'images/Mysuru_Palace.jpeg'
+      slotNumber: 1,
+      destination: {
+        id: 'mysore_palace',
+        nameKn: 'ಮೈಸೂರು ಅರಮನೆ',
+        nameEn: 'Mysuru Palace',
+        subKn: 'ಐತಿಹಾಸಿಕ ಅರಮನೆ ನಗರಿ',
+        image: 'images/Mysuru_Palace.jpeg'
+      },
+      hero: {
+        id: 'rajkumar',
+        nameKn: 'ಡಾ. ರಾಜ್‌ಕುಮಾರ್',
+        nameEn: 'Dr. Rajkumar',
+        titleKn: 'ನಟ ಸಾರ್ವಭೌಮ',
+        subtitle: 'ಅಣ್ಣಾವ್ರು • Natasaarvabhouma',
+        image: 'images/heroes/raj.jpg',
+        fallback: 'images/heroes/hero_1_rajkumar.svg'
+      }
     },
     {
-      id: 'hampi',
-      nameKn: 'ಹಂಪಿ ವಿರೂಪಾಕ್ಷ',
-      nameEn: 'Hampi Virupaksha',
-      subKn: 'ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯದ ಗತವೈಭವ',
-      image: 'images/hampi.jpg'
+      slotNumber: 2,
+      destination: {
+        id: 'hampi',
+        nameKn: 'ಹಂಪಿ ವಿರೂಪಾಕ್ಷ',
+        nameEn: 'Hampi Virupaksha',
+        subKn: 'ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯದ ಗತವೈಭವ',
+        image: 'images/hampi.jpg'
+      },
+      hero: {
+        id: 'vishnuvardhan',
+        nameKn: 'ಡಾ. ವಿಷ್ಣುವರ್ಧನ್',
+        nameEn: 'Vishnuvardhan',
+        titleKn: 'ಸಾಹಸ ಸಿಂಹ',
+        subtitle: 'ದಾದಾ • Sahasa Simha',
+        image: 'images/heroes/vishnu.jpg',
+        fallback: 'images/heroes/hero_2_vishnuvardhan.svg'
+      }
     },
     {
-      id: 'gol_gumbaz',
-      nameKn: 'ಗೋಲ್ ಗುಂಬಜ್',
-      nameEn: 'Gol Gumbaz',
-      subKn: 'ವಿಜಯಪುರದ ಪಿಸುಗುಟ್ಟುವ ಕಮಾನು',
-      image: 'images/Gol_Gumbaz_Karnataka.jpg'
+      slotNumber: 3,
+      destination: {
+        id: 'gol_gumbaz',
+        nameKn: 'ಗೋಲ್ ಗುಂಬಜ್',
+        nameEn: 'Gol Gumbaz',
+        subKn: 'ವಿಜಯಪುರದ ಪಿಸುಗುಟ್ಟುವ ಕಮಾನು',
+        image: 'images/Gol_Gumbaz_Karnataka.jpg'
+      },
+      hero: {
+        id: 'ravichandran',
+        nameKn: 'ವಿ. ರವಿಚಂದ್ರನ್',
+        nameEn: 'V. Ravichandran',
+        titleKn: 'ಕ್ರೇಜಿ ಸ್ಟಾರ್',
+        subtitle: 'ಕನಸುಗಾರ • Dream Merchant',
+        image: 'images/heroes/v_ravichandran.avif',
+        fallback: 'images/heroes/hero_3_ravichandran.svg'
+      }
     },
     {
-      id: 'belur',
-      nameKn: 'ಬೇಲೂರು ಚೆನ್ನಕೇಶವ',
-      nameEn: 'Belur Chennakeshava',
-      subKn: 'ಹೊಯ್ಸಳ ಶಿಲ್ಪಕಲೆಯ ಬೆರಗು',
-      image: 'images/beluru_chennakeshava.jpg'
+      slotNumber: 4,
+      destination: {
+        id: 'belur',
+        nameKn: 'ಬೇಲೂರು ಚೆನ್ನಕೇಶವ',
+        nameEn: 'Belur Chennakeshava',
+        subKn: 'ಹೊಯ್ಸಳ ಶಿಲ್ಪಕಲೆಯ ಬೆರಗು',
+        image: 'images/beluru_chennakeshava.jpg'
+      },
+      hero: {
+        id: 'darshan',
+        nameKn: 'ದರ್ಶನ್ ತೂಗುದೀಪ',
+        nameEn: 'Darshan Thoogudeepa',
+        titleKn: 'ಡಿ ಬಾಸ್',
+        subtitle: 'D Boss • Challenging Star',
+        image: 'images/heroes/dboss.jpg',
+        fallback: 'images/heroes/hero_4_darshan.svg'
+      }
     },
     {
-      id: 'halebeedu',
-      nameKn: 'ಹಳೇಬೀಡು ಹೊಯ್ಸಳೇಶ್ವರ',
-      nameEn: 'Halebeedu Temple',
-      subKn: 'ಶಿಲೆಯಲ್ಲಿ ಅರಳಿದ ಕಾವ್ಯ',
-      image: 'images/halebeedu.jpg'
+      slotNumber: 5,
+      destination: {
+        id: 'halebeedu',
+        nameKn: 'ಹಳೇಬೀಡು ಹೊಯ್ಸಳೇಶ್ವರ',
+        nameEn: 'Halebeedu Temple',
+        subKn: 'ಶಿಲೆಯಲ್ಲಿ ಅರಳಿದ ಕಾವ್ಯ',
+        image: 'images/halebeedu.jpg'
+      },
+      hero: {
+        id: 'sudeep',
+        nameKn: 'ಕಿಚ್ಚ ಸುದೀಪ್',
+        nameEn: 'Kichcha Sudeep',
+        titleKn: 'ಅಭಿನಯ ಚಕ್ರವರ್ತಿ',
+        subtitle: 'ಕಿಚ್ಚ • Baadshah',
+        image: 'images/heroes/sudeep.jpg',
+        fallback: 'images/heroes/hero_5_sudeep.svg'
+      }
     },
     {
-      id: 'jog_falls',
-      nameKn: 'ಜೋಗ್ ಜಲಪಾತ',
-      nameEn: 'Jog Falls',
-      subKn: 'ಶಿವಮೊಗ್ಗದ ಜಗತ್ಪ್ರಸಿದ್ಧ ಜಲಧಾರೆ',
-      image: 'images/Jogfalls.jpeg'
+      slotNumber: 6,
+      destination: {
+        id: 'jog_falls',
+        nameKn: 'ಜೋಗ್ ಜಲಪಾತ',
+        nameEn: 'Jog Falls',
+        subKn: 'ಶಿವಮೊಗ್ಗದ ಜಗತ್ಪ್ರಸಿದ್ಧ ಜಲಧಾರೆ',
+        image: 'images/Jogfalls.jpeg'
+      },
+      hero: {
+        id: 'puneeth',
+        nameKn: 'ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್',
+        nameEn: 'Puneeth Rajkumar',
+        titleKn: 'ಪವರ್ ಸ್ಟಾರ್ • ಅಪ್ಪು',
+        subtitle: 'ಕರ್ನಾಟಕ ರತ್ನ • Power Star',
+        image: 'images/heroes/puneeth.jpg',
+        fallback: 'images/heroes/hero_6_puneeth.svg'
+      }
     },
     {
-      id: 'badami',
-      nameKn: 'ಬಾದಾಮಿ ಗುಹೆಗಳು',
-      nameEn: 'Badami Cave Temples',
-      subKn: 'ಚಾಲುಕ್ಯ ವಾಸ್ತುಶಿಲ್ಪದ ಹೆಮ್ಮೆ',
-      image: 'images/badami.webp'
+      slotNumber: 7,
+      destination: {
+        id: 'badami',
+        nameKn: 'ಬಾದಾಮಿ ಗುಹೆಗಳು',
+        nameEn: 'Badami Cave Temples',
+        subKn: 'ಚಾಲುಕ್ಯ ವಾಸ್ತುಶಿಲ್ಪದ ಹೆಮ್ಮೆ',
+        image: 'images/badami.webp'
+      },
+      hero: {
+        id: 'yash',
+        nameKn: 'ಯಶ್',
+        nameEn: 'Yash',
+        titleKn: 'ರಾಕಿಂಗ್ ಸ್ಟಾರ್',
+        subtitle: 'ರಾಕಿ ಭಾಯ್ • Rocking Star',
+        image: 'images/heroes/yash.jpg',
+        fallback: 'images/heroes/hero_7_yash.svg'
+      }
     },
     {
-      id: 'mangaluru',
-      nameKn: 'ಮಂಗಳೂರು ಕರಾವಳಿ',
-      nameEn: 'Mangaluru Coast',
-      subKn: 'ತುಳುನಾಡಿನ ಕಡಲತೀರ ಸಂಸ್ಕೃತಿ',
-      image: 'images/manglore.jpg'
-    }
-  ];
-
-  // The 8 Kannada Movie Heroes
-  const heroes = [
-    {
-      id: 'rajkumar',
-      nameKn: 'ಡಾ. ರಾಜ್‌ಕುಮಾರ್',
-      nameEn: 'Dr. Rajkumar',
-      titleKn: 'ನಟ ಸಾರ್ವಭೌಮ',
-      subtitle: 'ಅಣ್ಣಾವ್ರು • Natasaarvabhouma',
-      image: 'images/heroes/raj.jpg',
-      fallback: 'images/heroes/hero_1_rajkumar.svg'
-    },
-    {
-      id: 'vishnuvardhan',
-      nameKn: 'ಡಾ. ವಿಷ್ಣುವರ್ಧನ್',
-      nameEn: 'Vishnuvardhan',
-      titleKn: 'ಸಾಹಸ ಸಿಂಹ',
-      subtitle: 'ದಾದಾ • Sahasa Simha',
-      image: 'images/heroes/vishnu.jpg',
-      fallback: 'images/heroes/hero_2_vishnuvardhan.svg'
-    },
-    {
-      id: 'ravichandran',
-      nameKn: 'ವಿ. ರವಿಚಂದ್ರನ್',
-      nameEn: 'V. Ravichandran',
-      titleKn: 'ಕ್ರೇಜಿ ಸ್ಟಾರ್',
-      subtitle: 'ಕನಸುಗಾರ • Dream Merchant',
-      image: 'images/heroes/v_ravichandran.avif',
-      fallback: 'images/heroes/hero_3_ravichandran.svg'
-    },
-    {
-      id: 'darshan',
-      nameKn: 'ದರ್ಶನ್ ತೂಗುದೀಪ',
-      nameEn: 'Darshan Thoogudeepa',
-      titleKn: 'ಡಿ ಬಾಸ್',
-      subtitle: 'D Boss • Challenging Star',
-      image: 'images/heroes/dboss.jpg',
-      fallback: 'images/heroes/hero_4_darshan.svg'
-    },
-    {
-      id: 'sudeep',
-      nameKn: 'ಕಿಚ್ಚ ಸುದೀಪ್',
-      nameEn: 'Kichcha Sudeep',
-      titleKn: 'ಅಭಿನಯ ಚಕ್ರವರ್ತಿ',
-      subtitle: 'ಕಿಚ್ಚ • Baadshah',
-      image: 'images/heroes/sudeep.jpg',
-      fallback: 'images/heroes/hero_5_sudeep.svg'
-    },
-    {
-      id: 'puneeth',
-      nameKn: 'ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್',
-      nameEn: 'Puneeth Rajkumar',
-      titleKn: 'ಪವರ್ ಸ್ಟಾರ್ • ಅಪ್ಪು',
-      subtitle: 'ಕರ್ನಾಟಕ ರತ್ನ • Power Star',
-      image: 'images/heroes/puneeth.jpg',
-      fallback: 'images/heroes/hero_6_puneeth.svg'
-    },
-    {
-      id: 'yash',
-      nameKn: 'ಯಶ್',
-      nameEn: 'Yash',
-      titleKn: 'ರಾಕಿಂಗ್ ಸ್ಟಾರ್',
-      subtitle: 'ರಾಕಿ ಭಾಯ್ • Rocking Star',
-      image: 'images/heroes/yash.jpg',
-      fallback: 'images/heroes/hero_7_yash.svg'
-    },
-    {
-      id: 'ganesh',
-      nameKn: 'ಗಣೇಶ್',
-      nameEn: 'Ganesh',
-      titleKn: 'ಗೋಲ್ಡನ್ ಸ್ಟಾರ್',
-      subtitle: 'ಕಾಮಿಡಿ ಕಿಂಗ್ • Golden Star',
-      image: 'images/heroes/ganesh.jpg',
-      fallback: 'images/heroes/hero_8_ganesh.svg'
+      slotNumber: 8,
+      destination: {
+        id: 'mangaluru',
+        nameKn: 'ಮಂಗಳೂರು ಕರಾವಳಿ',
+        nameEn: 'Mangaluru Coast',
+        subKn: 'ತುಳುನಾಡಿನ ಕಡಲತೀರ ಸಂಸ್ಕೃತಿ',
+        image: 'images/manglore.jpg'
+      },
+      hero: {
+        id: 'ganesh',
+        nameKn: 'ಗಣೇಶ್',
+        nameEn: 'Ganesh',
+        titleKn: 'ಗೋಲ್ಡನ್ ಸ್ಟಾರ್',
+        subtitle: 'ಕಾಮಿಡಿ ಕಿಂಗ್ • Golden Star',
+        image: 'images/heroes/ganesh.jpg',
+        fallback: 'images/heroes/hero_8_ganesh.svg'
+      }
     }
   ];
 
@@ -148,31 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const soundIcon = document.getElementById('soundIcon');
   const soundText = document.getElementById('soundText');
 
-  let activeCards = [];
   let revealedCount = 0;
   let soundEnabled = true;
-
-  // Fisher-Yates Random Shuffle
-  function shuffleArray(array) {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  }
-
-  // Generate completely random pairing between destinations and hidden heroes
-  function generateRandomCards() {
-    const shuffledDestinations = shuffleArray(destinations);
-    const shuffledHeroes = shuffleArray(heroes);
-
-    return shuffledDestinations.map((dest, idx) => ({
-      slotNumber: idx + 1,
-      destination: dest,
-      hero: shuffledHeroes[idx] // Random hero behind this destination!
-    }));
-  }
 
   // Web Audio Synthesizer (Zero Dependencies, Offline)
   let audioCtx = null;
@@ -221,35 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Card Ruffle / Deck Shuffle Sound
-  function playShuffleSound() {
-    if (!soundEnabled) return;
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      for (let i = 0; i < 8; i++) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(180 + Math.random() * 260, now + i * 0.06);
-
-        gain.gain.setValueAtTime(0.08, now + i * 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.12);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now + i * 0.06);
-        osc.stop(now + i * 0.06 + 0.14);
-      }
-    } catch (e) {
-      console.warn('Shuffle sound error:', e);
-    }
-  }
-
-  // Render the Cards
+  // Render the Cards (Fixed in place)
   function renderCards(cardsToRender) {
     gridContainer.innerHTML = '';
     revealedCount = 0;
@@ -293,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
-        <!-- BACK FACE: Revealed Kannada Movie Hero (Randomly assigned) -->
+        <!-- BACK FACE: Revealed Kannada Movie Hero (Fixed behind this location) -->
         <div class="card-face card-back">
           <div class="back-header-badge">
             <span class="hero-number-pill">#${item.slotNumber} ಕನ್ನಡ ನಾಯಕ</span>
@@ -356,41 +325,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Reset and Shuffle: Generates a fresh random hero behind every destination!
-  function resetAndShuffleCards() {
-    const scenes = document.querySelectorAll('.card-scene');
+  // Reset: Smoothly close (flip back) all revealed cards without changing positions or heroes
+  function resetCards() {
     const cards = document.querySelectorAll('.card');
-
-    // 1. Flip all open cards back to front
-    cards.forEach((card) => {
-      card.classList.remove('revealed');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.remove('revealed');
+        card.classList.remove('shuffling-reveal');
+      }, index * 40);
     });
-
-    // 2. Play sound and trigger card deck shuffle animation
-    playShuffleSound();
-    scenes.forEach((scene, idx) => {
-      scene.style.animationDelay = `${(idx % 4) * 0.08}s`;
-      scene.classList.add('deck-shuffle');
-    });
-
-    // 3. Generate brand new randomized pairings for destinations & heroes!
-    setTimeout(() => {
-      activeCards = generateRandomCards();
-      renderCards(activeCards);
-
-      // Re-trigger brief shuffle settle animation
-      const newScenes = document.querySelectorAll('.card-scene');
-      newScenes.forEach((scene) => {
-        scene.classList.add('deck-shuffle');
-        setTimeout(() => {
-          scene.classList.remove('deck-shuffle');
-        }, 700);
-      });
-    }, 450);
+    revealedCount = 0;
+    updateCounter();
   }
 
   if (btnReset) {
-    btnReset.addEventListener('click', resetAndShuffleCards);
+    btnReset.addEventListener('click', resetCards);
   }
 
   // Sound Toggle
@@ -505,7 +454,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initial Load: Generate a random pairing right from the start
-  activeCards = generateRandomCards();
-  renderCards(activeCards);
+  // Render the permanently fixed cards
+  renderCards(fixedCards);
 });
